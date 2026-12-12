@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusCare | Campus Issue Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1e293b;
+}
+
+/* Header */
+header {
+    background: #142d4e;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* Main layout */
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #64748b;
+}
+
+/* Statistics */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    margin-top: 10px;
+    font-size: 29px;
+}
+
+/* Main grid */
+.content {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.panel h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.panel .subheading {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* Form */
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #2563eb;
+}
+
+textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #1d4ed8;
+    color: white;
+    width: 100%;
+}
+
+.primary-btn:hover {
+    background: #1e40af;
+}
+
+.secondary-btn {
+    background: #e8efff;
+    color: #1d4ed8;
+}
+
+/* Complaint cards */
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.toolbar select {
+    margin: 0;
+}
+
+.complaint-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #64748b;
+    padding: 17px;
+    margin-bottom: 13px;
+    border-radius: 8px;
+}
+
+.complaint-card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.complaint-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.PENDING {
+    background: #fef3c7;
+    color: #92400e;
+    border-left-color: #f59e0b;
+}
+
+.IN_PROGRESS {
+    background: #dbeafe;
+    color: #1e40af;
+    border-left-color: #2563eb;
+}
+
+.RESOLVED {
+    background: #dcfce7;
+    color: #166534;
+    border-left-color: #16a34a;
+}
+
+#message {
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 25px 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        gap: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Campus<span>Care</span></div>
+    <p>Student-Centric Campus Issue Management System</p>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>CampusCare Dashboard</h1>
+        <p>Report campus issues and track their resolution progress.</p>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Complaints</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Complaints</p>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Resolved Complaints</p>
+            <h2 id="resolvedCount">0</h2>
+        </div>
+
+    </section>
+
+    <section class="content">
+
+        <!-- Complaint Form -->
+        <div class="panel">
+
+            <h2>Report a Campus Issue</h2>
+            <p class="subheading">
+                Submit an issue to the appropriate department.
+            </p>
+
+            <form id="complaintForm">
+
+                <label for="title">Complaint Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Example: Projector not working"
+                    required>
+
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    placeholder="Describe the issue in detail"
+                    required></textarea>
+
+                <label for="department">Department</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option>IT Department</option>
+                    <option>Electrical Department</option>
+                    <option>Maintenance Department</option>
+                    <option>Library</option>
+                    <option>Hostel</option>
+                </select>
+
+                <button class="primary-btn" type="submit">
+                    Submit Complaint
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+
+        <!-- Complaint Dashboard -->
+        <div class="panel">
+
+            <h2>Complaint Dashboard</h2>
+            <p class="subheading">
+                View reported campus issues and their current status.
+            </p>
+
+            <div class="toolbar">
+
+                <select id="statusFilter" onchange="loadComplaints()">
+                    <option value="ALL">All Statuses</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="RESOLVED">Resolved</option>
+                </select>
+
+                <button class="secondary-btn"
+                        type="button"
+                        onclick="loadComplaints()">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div id="complaintList">
+                <p class="empty">Loading complaints...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    CampusCare | Improving Campus Life Through Better Issue Management
+</footer>
+
+<script>
+
+// Submit complaint
+
+document.getElementById("complaintForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+
+    const complaint = {
+        title: document.getElementById("title").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        department: document.getElementById("department").value
+    };
+
+    message.textContent = "Checking for duplicate complaints...";
+
+    try {
+        const duplicateResponse = await fetch(
+            "/api/complaints/duplicates?title=" +
+            encodeURIComponent(complaint.title)
+        );
+
+        if (!duplicateResponse.ok) {
+            throw new Error("Duplicate check failed");
+        }
+
+        const duplicates = await duplicateResponse.json();
+
+        if (duplicates.length > 0) {
+            const proceed = confirm(
+                "A complaint with this title already exists. " +
+                "Do you still want to submit?"
+            );
+
+            if (!proceed) {
+                message.textContent =
+                    "Submission cancelled. Existing complaint found.";
+                return;
+            }
+        }
+
+        message.textContent = "Submitting complaint...";
+
+        const response = await fetch("/api/complaints", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(complaint)
+        });
+
+        if (!response.ok) {
+            throw new Error("Submission failed");
+        }
+
+        message.style.color = "#15803d";
+        message.textContent = "Complaint submitted successfully!";
+
+        document.getElementById("complaintForm").reset();
+
+        await loadComplaints();
+
+    } catch (error) {
+        message.style.color = "#dc2626";
+        message.textContent =
+            "Unable to submit complaint. Please try again.";
+    }
+});
+
+// Student confirms that the issue is fixed
+async function verifyComplaint(id) {
+
+    try {
+        const response = await fetch(
+            "/api/complaints/" + encodeURIComponent(id) + "/verify",
+            {
+                method: "PUT"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Verification failed");
+        }
+
+        alert("Thank you! Complaint resolution verified.");
+
+        await loadComplaints();
+
+    } catch (error) {
+        alert("Unable to verify complaint. Please try again.");
+    }
+}
+
+
+// Load complaints
+async function loadComplaints() {
+
+    const complaintList = document.getElementById("complaintList");
+
+    complaintList.innerHTML =
+        '<p class="empty">Loading complaints...</p>';
+
+    try {
+
+        const response = await fetch("/api/complaints");
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve complaints");
+        }
+
+        const complaints = await response.json();
+
+        const filter = document.getElementById("statusFilter").value;
+
+        // Update statistics
+        document.getElementById("totalCount").textContent =
+            complaints.length;
+
+        document.getElementById("pendingCount").textContent =
+            complaints.filter(c => c.status === "PENDING").length;
+
+        document.getElementById("resolvedCount").textContent =
+            complaints.filter(c => c.status === "RESOLVED").length;
+
+        // Apply status filter
+        const filtered = filter === "ALL"
+            ? complaints
+            : complaints.filter(c => c.status === filter);
+
+        complaintList.replaceChildren();
+
+        if (filtered.length === 0) {
+            complaintList.innerHTML =
+                '<p class="empty">No complaints found.</p>';
+            return;
+        }
+
+        filtered.forEach(complaint => {
+
+            const card = document.createElement("div");
+            card.className = "complaint-card";
+
+            if (["PENDING", "IN_PROGRESS", "RESOLVED"].includes(complaint.status)) {
+                card.classList.add(complaint.status);
+            }
+
+            const title = document.createElement("h3");
+            title.textContent = complaint.title;
+
+            const description = document.createElement("p");
+            description.textContent = complaint.description;
+
+            const department = document.createElement("p");
+            department.textContent =
+                "Department: " + complaint.department;
+
+            const status = document.createElement("span");
+            status.className = "status " + complaint.status;
+            status.textContent =
+                (complaint.status || "UNKNOWN").replace("_", " ");
+
+            const date = document.createElement("p");
+            date.textContent = complaint.createdAt
+                ? "Submitted: " + new Date(complaint.createdAt).toLocaleString()
+                : "Submission date unavailable";
+
+            card.append(title, description, department, date, status);
+
+const supportCount = document.createElement("p");
+supportCount.textContent =
+    "Students supporting this issue: " +
+    (complaint.supportCount || 0);
+
+const supportButton = document.createElement("button");
+supportButton.textContent = "Support this Issue";
+supportButton.className = "secondary-btn";
+supportButton.style.marginTop = "10px";
+
+supportButton.addEventListener("click", async () => {
+    try {
+        const response = await fetch(
+            "/api/complaints/" +
+            encodeURIComponent(complaint.id) +
+            "/support",
+            { method: "PUT" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Support failed");
+        }
+
+        await loadComplaints();
+
+    } catch (error) {
+        alert("Unable to support this complaint.");
+    }
+});
+
+if (complaint.status !== "RESOLVED") {
+    card.append(supportCount, supportButton);
+}
+
+
+            // Student verification section
+            if (complaint.status === "RESOLVED") {
+
+                const verificationMessage = document.createElement("p");
+                verificationMessage.style.marginTop = "12px";
+
+                if (complaint.studentVerified) {
+
+                    verificationMessage.textContent =
+                        "Verified Resolved ✓";
+
+                    verificationMessage.style.color = "#15803d";
+
+                } else {
+
+                    verificationMessage.textContent =
+                        "Awaiting Student Confirmation";
+
+                    verificationMessage.style.color = "#b45309";
+
+                    const verifyButton = document.createElement("button");
+
+                    verifyButton.textContent = "Confirm Issue Fixed";
+                    verifyButton.className = "secondary-btn";
+                    verifyButton.style.marginTop = "10px";
+
+                    verifyButton.addEventListener("click", () => {
+                        verifyComplaint(complaint.id);
+                    });
+
+                    card.append(verificationMessage, verifyButton);
+                }
+
+                if (complaint.studentVerified) {
+                    card.appendChild(verificationMessage);
+                }
+            }
+
+            complaintList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        complaintList.textContent =
+            "Unable to load complaints. Please refresh the page.";
+
+    }
+}
+
+
+// Load dashboard when page opens
+document.addEventListener("DOMContentLoaded", loadComplaints);
+
+
+</script>
+
+</body>
+</html>
